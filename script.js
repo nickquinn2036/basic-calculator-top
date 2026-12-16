@@ -4,6 +4,15 @@
 let firstNumber = "";
 let operator = "";
 let secondNumber = "";
+const ERROR_MSG = "Nice try, Einstein!";
+
+function clearErrorIfPresent() {
+    if (firstNumber === ERROR_MSG) {
+        firstNumber = "";
+        operator = "";
+        secondNumber = "";
+    }
+}
 
 function updateDisplay() {
     let displayString = firstNumber;
@@ -75,6 +84,7 @@ const backspaceButton = document.querySelector('#backspace');
 // Digit Subscriptions
 digits.forEach(button => {
     button.addEventListener('click', () => {
+        clearErrorIfPresent();
         if (operator === "") {
             firstNumber += button.textContent;
         } else {
@@ -95,6 +105,7 @@ clearButton.addEventListener('click', () => {
 // Sequential Operator Tracking
 operatorButtons.forEach(button => {
     button.addEventListener('click', () => {
+        clearErrorIfPresent();
         if (firstNumber !== "" && secondNumber !== "") {
             let result = operate(operator, firstNumber, secondNumber);
             firstNumber = result.toString();
@@ -112,7 +123,7 @@ operatorButtons.forEach(button => {
 equalsButton.addEventListener('click', () => {
     // 🐣 EASTER EGG: Detects "hello" typed upside down
     if (firstNumber === "07734" || firstNumber === "7734") {
-        window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+        window.open("https://youtube.com", "_blank");
         return;
     }
 
@@ -128,6 +139,7 @@ equalsButton.addEventListener('click', () => {
 
 // Decimal Input Matrix Guards
 decimalButton.addEventListener('click', () => {
+    clearErrorIfPresent();
     if (operator === "") {
         if (!firstNumber.includes('.')) {
             if (firstNumber === "") firstNumber = "0";
@@ -145,6 +157,12 @@ decimalButton.addEventListener('click', () => {
 
 // Destructive Input Backspacing Loops
 backspaceButton.addEventListener('click', () => {
+    if (firstNumber === ERROR_MSG) {
+        clearErrorIfPresent();
+        updateDisplay();
+        return;
+    }
+
     if (secondNumber !== "") {
         secondNumber = secondNumber.slice(0, -1);
     } else if (operator !== "") {
