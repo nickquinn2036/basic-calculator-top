@@ -123,7 +123,7 @@ operatorButtons.forEach(button => {
 equalsButton.addEventListener('click', () => {
     // 🐣 EASTER EGG: Detects "hello" typed upside down
     if (firstNumber === "07734" || firstNumber === "7734") {
-        window.open("https://youtube.com", "_blank");
+        window.open("https://youtu.be/dQw4w9WgXcQ", "_blank", "noopener, noreferrer");
         return;
     }
 
